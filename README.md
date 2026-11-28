@@ -115,6 +115,17 @@ distância de vizinho mais próximo, TSTR e TRTS com RandomForest fixo. Saída c
 datasets já foram rodados e os resultados estão incorporados na Subseção
 ``Fidelity of the Synthetic Samples'' (`tab:fid`) do `main.tex` e na Tabela V do espelho PT.
 
+### Extensões em preparação (Colab)
+
+- `reproducao/notebooks/confirmatorio_multiseed.ipynb`: repete o protocolo
+  confirmatório com sementes 42, 7 e 123 (troque `SEED` na célula 2 e rode as
+  células 2–10). Saídas com sufixo `_seed<SEED>`; consolide média±desvio de
+  FN/F1 em tabela suplementar.
+- `reproducao/notebooks/ablacao_ordem_features.ipynb`: compara LSTM com a ordem
+  original das features, LSTM com ordem embaralhada e MLP nas mesmas features,
+  nos cenários Original e SMOTETomek. Saída `ablacao_ordem_<dataset>.csv`.
+  Rode células 1–6 e a última.
+
 ### Rerobada em curso: escala de saída dos geradores (v2)
 
 A auditoria de fidelidade mostrou que os geradores usavam `tanh` sobre features
