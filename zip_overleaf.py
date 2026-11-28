@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import zipfile, os
-base = r"C:\Users\Carlos\Desktop\artigo_20260914"
+base = os.path.dirname(os.path.abspath(__file__))
 dest = os.path.join(base, "overleaf", "artigo_20260914_overleaf.zip")
 arquivos = ["main.tex", "references.bib"]
 figs = [os.path.join("figures", f) for f in sorted(os.listdir(os.path.join(base, "figures")))

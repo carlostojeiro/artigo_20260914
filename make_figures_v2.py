@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 sys.stdout.reconfigure(encoding="utf-8")
-BASE = r"C:\Users\Carlos\Desktop\artigo_20260914"
+BASE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(BASE, "reproducao", "resultados")
 OUT = os.path.join(BASE, "figures")
 os.makedirs(OUT, exist_ok=True)
@@ -43,6 +43,17 @@ FILES = {"Edge-IIoTset": "resultados_edge_iiotset.csv",
          "TON_IoT": "resultados_ton_iot.csv",
          "IoT-23": "resultados_iot23_real.csv"}
 
+CONF_FILES = {"Edge-IIoTset": "confirmatorio_edge_iiotset.csv",
+              "TON_IoT": "confirmatorio_ton_iot.csv",
+              "IoT-23": "confirmatorio_iot23_real.csv"}
+# v2: confirmatorio reconstruido das probabilidades no limiar 0,5
+SELECAO_V2 = {"Edge-IIoTset": "selecao_v2_edge_iiotset.csv",
+              "TON_IoT": "selecao_v2_ton_iot.csv",
+              "IoT-23": "selecao_v2_iot23_real.csv"}
+PROB_V2 = {"Edge-IIoTset": "probabilidades_test_v2_edge_iiotset.csv",
+           "TON_IoT": "probabilidades_test_v2_ton_iot.csv",
+           "IoT-23": "probabilidades_test_v2_iot23_real.csv"}
+
 def load():
     frames = []
     for ds, f in FILES.items():
@@ -51,7 +62,35 @@ def load():
         frames.append(df)
     return pd.concat(frames, ignore_index=True)
 
+def _conf_counts(d, cenario, prefixo):
+    s = d[d["Cenario"] == cenario]
+    y = s["y_true"].values
+    yp = (s["prob"].values > 0.5).astype(int)
+    tn = int(((y == 0) & (yp == 0)).sum()); fp = int(((y == 0) & (yp == 1)).sum())
+    fn = int(((y == 1) & (yp == 0)).sum()); tp = int(((y == 1) & (yp == 1)).sum())
+    return {prefixo + "_TN": tn, prefixo + "_FP": fp,
+            prefixo + "_FN": fn, prefixo + "_TP": tp}
+
+def load_conf():
+    """Selecao v2 feita na validacao, com contagens do teste no limiar 0,5."""
+    frames = []
+    for ds in DATASETS:
+        p = os.path.join(RES, PROB_V2[ds])
+        q = os.path.join(RES, SELECAO_V2[ds])
+        if not (os.path.exists(p) and os.path.exists(q)):
+            return None
+        probs = pd.read_csv(p)
+        sel = pd.read_csv(q)
+        for _, r in sel.iterrows():
+            s = probs[probs["Modelo"] == r["Modelo"]]
+            row = {"Dataset": ds, "Modelo": r["Modelo"], "Cenario_sel": r["Cenario"]}
+            row.update(_conf_counts(s, "Original (sem balancear)", "base"))
+            row.update(_conf_counts(s, r["Cenario"], "sel"))
+            frames.append(pd.Series(row))
+    return pd.DataFrame(frames).fillna(0)
+
 def best_bal(sub):
+    """Fallback exploratorio: regra aplicada no test set (NAO usar no artigo)."""
     bal = sub[sub["Cenario"] != "Original (sem balancear)"].copy()
     mf1 = bal["F1-Score"].max()
     cand = bal[bal["F1-Score"] >= mf1 - 0.05]
@@ -64,6 +103,7 @@ def save(fig, name):
     print("OK", name)
 
 res = load()
+conf = load_conf()
 
 # ------------------------------------------------------------------ FIG 1
 def fig1_pipeline():
@@ -81,7 +121,7 @@ def fig1_pipeline():
     # linha 1: dados -> pre -> split
     box(1, 82, 27, 16, "3 datasets IoT/IIoT\nEdge-IIoTset · TON_IoT · IoT-23\n40.000 fluxos · 82% / 18%", fs=7.5)
     box(36, 82, 26, 16, "Pre-processamento\nStandardScaler\nSelectPercentile(60%)", fs=7.5)
-    box(70, 82, 27, 16, "Split 70/30 (semente 42)\n28.000 treino / 12.000 teste", fs=7.5)
+    box(70, 82, 27, 16, "Split 55/15/30 (confirmatorio)\n22k treino / 6k validacao / 12k teste\n(grade exploratoria: 70/30)", fs=7.5)
     arrow(28, 90, 36, 90); arrow(62, 90, 70, 90)
 
     # linha 2: seis estrategias
@@ -97,7 +137,7 @@ def fig1_pipeline():
 
     # linha 3: classificadores -> avaliacao
     box(14, 8, 32, 15, "4 classificadores\nMLP · XGBoost\nRandom Forest · LSTM", fc="#eafaf1", fs=7.5)
-    box(57, 8, 33, 15, "Avaliacao no teste fixo\nACC · Recall · F1\nTN / FP / FN / TP", fc="#eaf2fb", fs=7.5)
+    box(57, 8, 33, 15, "Selecao na validacao\n(e depois teste uma vez)\nTN / FP / FN / TP", fc="#eaf2fb", fs=7.5)
     # conexao estrategias -> linha central -> classificadores/avaliacao
     for xx in xs:
         arrow(xx + w / 2, y0 - 1, xx + w / 2, 29)
@@ -115,12 +155,21 @@ def fig2_confusion():
     panels = []
     for ds in DATASETS:
         sub = res[(res["Dataset"] == ds) & (res["Modelo"] == "LSTM")]
-        base = sub[sub["Cenario"] == "Original (sem balancear)"].iloc[0]
-        best = best_bal(sub)
-        for row, tag in [(base, "Original"), (best, "Best balanced")]:
+        if conf is not None:
+            crow = conf[(conf["Dataset"] == ds) & (conf["Modelo"] == "LSTM")].iloc[0]
+            base = {"TN": crow["base_TN"], "FP": crow["base_FP"],
+                    "FN": crow["base_FN"], "TP": crow["base_TP"]}
+            best = {"TN": crow["sel_TN"], "FP": crow["sel_FP"],
+                    "FN": crow["sel_FN"], "TP": crow["sel_TP"]}
+            tag = "Validation-selected (v2)"
+        else:
+            base = sub[sub["Cenario"] == "Original (sem balancear)"].iloc[0]
+            best = best_bal(sub)
+            tag = "Best balanced (test-selected, exploratory)"
+        for row, tag_row in [(base, "Original"), (best, tag)]:
             m = np.array([[row["TN"], row["FP"]], [row["FN"], row["TP"]]])
             mats.append(m)
-            panels.append((ds, tag, m))
+            panels.append((ds, tag_row, m))
     vmax = float(max(m.max() for m in mats))
 
     fig, axes = plt.subplots(3, 2, figsize=(7.6, 6.4),

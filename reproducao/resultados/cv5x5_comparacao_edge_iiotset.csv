@@ -1,0 +1,4 @@
+Dataset,Cenario,p_mediano,p_holm_min,n_rep_significativas
+Edge-IIoTset,SMOTETomek,0.0,0.0,5
+Edge-IIoTset,WGAN-GP,2.162939391309084e-58,1.6477571906067296e-161,5
+Edge-IIoTset,cWGAN-GP,1.5203301473530629e-09,8.82139717294443e-104,3

@@ -1,0 +1,4 @@
+Dataset,Cenario,p_mediano,p_holm_min,n_rep_significativas
+TON_IoT,SMOTETomek,0.0,0.0,5
+TON_IoT,WGAN-GP,0.0,0.0,5
+TON_IoT,cWGAN-GP,0.0,0.0,5
