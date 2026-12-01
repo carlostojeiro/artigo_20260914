@@ -1,0 +1,7 @@
+Dataset,Cenario,Modelo,FN,FP,F1
+ton_iot,Original (sem balancear),LSTM-original,223,154,0.9113
+ton_iot,Original (sem balancear),LSTM-embaralhado,246,1151,0.7326
+ton_iot,Original (sem balancear),MLP-mesmas-features,263,154,0.901
+ton_iot,SMOTETomek,LSTM-original,191,2753,0.5722
+ton_iot,SMOTETomek,LSTM-embaralhado,164,1279,0.7345
+ton_iot,SMOTETomek,MLP-mesmas-features,227,254,0.8893

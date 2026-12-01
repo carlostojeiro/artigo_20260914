@@ -1,0 +1,7 @@
+Dataset,Cenario,Modelo,FN,FP,F1
+iot23_real,Original (sem balancear),LSTM-original,683,11,0.8098
+iot23_real,Original (sem balancear),LSTM-embaralhado,705,20,0.8006
+iot23_real,Original (sem balancear),MLP-mesmas-features,701,24,0.801
+iot23_real,SMOTETomek,LSTM-original,655,136,0.7919
+iot23_real,SMOTETomek,LSTM-embaralhado,701,23,0.8012
+iot23_real,SMOTETomek,MLP-mesmas-features,701,24,0.801

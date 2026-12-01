@@ -1,0 +1,7 @@
+Dataset,Cenario,Modelo,FN,FP,F1
+edge_iiotset,Original (sem balancear),LSTM-original,357,2,0.9095
+edge_iiotset,Original (sem balancear),LSTM-embaralhado,427,30,0.8835
+edge_iiotset,Original (sem balancear),MLP-mesmas-features,273,3,0.9319
+edge_iiotset,SMOTETomek,LSTM-original,252,225,0.8889
+edge_iiotset,SMOTETomek,LSTM-embaralhado,22,181,0.9547
+edge_iiotset,SMOTETomek,MLP-mesmas-features,251,178,0.899

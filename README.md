@@ -124,7 +124,12 @@ datasets já foram rodados e os resultados estão incorporados na Subseção
 - `reproducao/notebooks/ablacao_ordem_features.ipynb`: compara LSTM com a ordem
   original das features, LSTM com ordem embaralhada e MLP nas mesmas features,
   nos cenários Original e SMOTETomek. Saída `ablacao_ordem_<dataset>.csv`.
-  Rode células 1–6 e a última.
+  Rode células 1–6 e a última. **CONCLUÍDO** nos três datasets; resultados na
+  Subseção ``Ablation: Is the Sequence Inductive Bias Real?'' (`tab:ablacao`).
+- Multi-semente: **parcial**. Em `reproducao/resultados/` há os CSVs de
+  `seed42` para Edge e IoT-23 (completos) e TON_IoT (sem o confirmatório), mas
+  faltam as sementes 7 e 123. Re rode `confirmatorio_multiseed.ipynb` para
+  completar antes de consolidar média±desvio.
 
 ### Rerobada em curso: escala de saída dos geradores (v2)
 
