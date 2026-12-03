@@ -126,10 +126,14 @@ datasets já foram rodados e os resultados estão incorporados na Subseção
   nos cenários Original e SMOTETomek. Saída `ablacao_ordem_<dataset>.csv`.
   Rode células 1–6 e a última. **CONCLUÍDO** nos três datasets; resultados na
   Subseção ``Ablation: Is the Sequence Inductive Bias Real?'' (`tab:ablacao`).
-- Multi-semente: **parcial**. Em `reproducao/resultados/` há os CSVs de
-  `seed42` para Edge e IoT-23 (completos) e TON_IoT (sem o confirmatório), mas
-  faltam as sementes 7 e 123. Re rode `confirmatorio_multiseed.ipynb` para
-  completar antes de consolidar média±desvio.
+- Multi-semente v2: use **`confirmatorio_multiseed_v2.ipynb`** (derivado da
+  calibração v2, que gera as probabilidades no próprio notebook). Célula 1:
+  `SEED` em 42/7/123; célula 2: `NB_DATASET`. Rode células 1–10; a célula 11
+  baixa apenas `selecao_calibracao_<ds>_v2seed<S>.csv` e
+  `confirmatorio_calibracao_<ds>_v2seed<S>.csv`. São 9 rodadas.
+- O notebook antigo `confirmatorio_multiseed.ipynb` lê a grade exploratória v1
+  e serve apenas como análise legada; seus 27 CSVs ficam em
+  `reproducao/resultados/legacy_multiseed/`.
 
 ### Rerobada em curso: escala de saída dos geradores (v2)
 

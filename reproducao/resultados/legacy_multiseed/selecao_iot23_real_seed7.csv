@@ -1,0 +1,5 @@
+Dataset,Modelo,Cenario,F1_max_val,FN_val,FP_val,F1_val,Recall_val,FN_val_base,F1_val_base
+IoT-23,MLP,CTGAN,0.9739,36,27,0.9707,0.9667,47,0.9695
+IoT-23,XGBoost,CTGAN,0.9963,2,6,0.9963,0.9981,3,0.9963
+IoT-23,RandomForest,GAN+MLP,0.9954,6,4,0.9954,0.9944,6,0.9949
+IoT-23,LSTM,GAN+MLP,0.9851,19,13,0.9851,0.9824,21,0.9874

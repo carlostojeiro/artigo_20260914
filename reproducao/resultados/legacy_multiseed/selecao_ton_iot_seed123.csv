@@ -1,0 +1,5 @@
+Dataset,Modelo,Cenario,F1_max_val,FN_val,FP_val,F1_val,Recall_val,FN_val_base,F1_val_base
+TON_IoT,MLP,SMOTETomek,0.9063,106,109,0.9006,0.9019,133,0.9058
+TON_IoT,XGBoost,GAN+MLP,0.994,6,7,0.994,0.9944,9,0.9898
+TON_IoT,RandomForest,cWGAN-GP,0.9944,6,6,0.9944,0.9944,7,0.994
+TON_IoT,LSTM,SMOTETomek,0.9187,85,91,0.9187,0.9213,97,0.9213

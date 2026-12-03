@@ -1,0 +1,5 @@
+Dataset,Modelo,Cenario,F1_max_val,FN_val,FP_val,F1_val,Recall_val,FN_val_base,F1_val_base
+Edge-IIoTset,MLP,SMOTETomek,0.9726,16,44,0.9726,0.9852,76,0.9626
+Edge-IIoTset,XGBoost,SMOTETomek,0.993,1,32,0.9849,0.9991,15,0.993
+Edge-IIoTset,RandomForest,SMOTETomek,0.9935,0,33,0.985,1.0,14,0.9935
+Edge-IIoTset,LSTM,CTGAN,0.9584,42,48,0.9584,0.9611,163,0.9179
