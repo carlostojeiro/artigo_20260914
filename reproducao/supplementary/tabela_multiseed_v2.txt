@@ -1,0 +1,2 @@
+Tabela S3 (suplementar): confirmatório calibrado v2, 3 sementes (42,7,123). Reporta FN/F1 do modelo selecionado por validação. Alta variância entre sementes em TON_IoT e IoT-23 indica sensibilidade ao split/amostragem; Edge-IIoTset é mais estável.
+Source: confirmatorio_calibracao_*_v2seed{42,7,123}.csv em reproducao/resultados/

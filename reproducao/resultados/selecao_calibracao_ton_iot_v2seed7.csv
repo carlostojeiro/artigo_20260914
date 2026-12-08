@@ -1,0 +1,5 @@
+Dataset,Modelo,Cenario,Limiar_val,F1_max_val,FN_val,FP_val,F1_val,MCC_val,Custo_val,FN_val_base,F1_val_base,Custo_val_base,Limiar_val_base
+TON_IoT,MLP,SMOTETomek,0.3484,0.8939,53,264,0.8663,0.8389,794,67,0.8226,1040,0.0984
+TON_IoT,XGBoost,WGAN-GP,0.1847,0.9872,3,33,0.9836,0.98,63,3,0.9836,63,0.1491
+TON_IoT,RandomForest,ClassWeight,0.1033,0.9876,2,55,0.9742,0.9688,75,3,0.9782,75,0.19
+TON_IoT,LSTM,WGAN-GP,0.0852,0.9304,14,208,0.9057,0.8875,348,24,0.9215,396,0.1267

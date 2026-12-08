@@ -1,0 +1,5 @@
+Dataset,Modelo,Cenario,Limiar_val,FN_base,FN_sel,FP_base,FP_sel,F1_base,F1_sel,MCC_sel,Custo_base,Custo_sel,FN_05_sel,F1_05_sel,DeltaFN_pct,FN_val,F1_val
+Edge-IIoTset,MLP,CTGAN,0.1218,158,39,323,195,0.8928,0.9477,0.9366,1903,585,118,0.9502,75.3,17,0.9495
+Edge-IIoTset,XGBoost,ClassWeight,0.5,2,2,74,74,0.9827,0.9827,0.979,94,94,2,0.9827,0.0,0,0.9854
+Edge-IIoTset,RandomForest,ClassWeight,0.0767,0,0,77,86,0.9825,0.9805,0.9764,77,86,2,0.9827,0.0,0,0.9854
+Edge-IIoTset,LSTM,SMOTETomek,0.1749,227,29,250,295,0.8902,0.9294,0.9151,2520,585,97,0.9727,87.2,15,0.9322

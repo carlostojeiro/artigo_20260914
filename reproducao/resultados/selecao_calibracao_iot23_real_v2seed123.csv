@@ -1,0 +1,5 @@
+Dataset,Modelo,Cenario,Limiar_val,F1_max_val,FN_val,FP_val,F1_val,MCC_val,Custo_val,FN_val_base,F1_val_base,Custo_val_base,Limiar_val_base
+IoT-23,MLP,CTGAN,0.0805,0.98,16,56,0.9673,0.9602,216,166,0.7194,2207,0.0681
+IoT-23,XGBoost,SMOTETomek,0.125,0.9954,0,16,0.9926,0.9911,16,1,0.9954,19,0.1752
+IoT-23,RandomForest,ClassWeight,0.0633,0.9949,0,14,0.9936,0.9922,14,1,0.9958,18,0.38
+IoT-23,LSTM,GAN+MLP,0.3819,0.888,196,27,0.888,0.8704,1987,46,0.5353,2209,0.0288
